@@ -1,0 +1,94 @@
+{
+  "dark": {
+    "mPrimary": "#b9c3ff",
+    "mOnPrimary": "#212c61",
+    "mSecondary": "#c3c5dd",
+    "mOnSecondary": "#2c2f42",
+    "mTertiary": "#e5bad8",
+    "mOnTertiary": "#44263e",
+    "mError": "#ffb4ab",
+    "mOnError": "#690005",
+    "mSurface": "#121318",
+    "mOnSurface": "#e3e1e9",
+    "mSurfaceVariant": "#1f1f25",
+    "mOnSurfaceVariant": "#c6c5d0",
+    "mOutline": "#45464f",
+    "mShadow": "#000000",
+    "mHover": "#e5bad8",
+    "mOnHover": "#44263e",
+    "terminal": {
+      "normal": {
+        "black": "#45464f",
+        "red": "#ffb4ab",
+        "green": "#b9c3ff",
+        "yellow": "#c3c5dd",
+        "blue": "#e5bad8",
+        "magenta": "#b9c3ff",
+        "cyan": "#c3c5dd",
+        "white": "#e3e1e9"
+      },
+      "bright": {
+        "black": "#90909a",
+        "red": "#ffb4ab",
+        "green": "#b9c3ff",
+        "yellow": "#c3c5dd",
+        "blue": "#e5bad8",
+        "magenta": "#b9c3ff",
+        "cyan": "#c3c5dd",
+        "white": "#e3e1e9"
+      },
+      "foreground": "#e3e1e9",
+      "background": "#121318",
+      "cursor": "#e3e1e9",
+      "cursorText": "#121318",
+      "selectionFg": "#c6c5d0",
+      "selectionBg": "#45464f"
+    }
+  },
+  "light": {
+    "mPrimary": "#505b92",
+    "mOnPrimary": "#ffffff",
+    "mSecondary": "#5a5d72",
+    "mOnSecondary": "#ffffff",
+    "mTertiary": "#76546e",
+    "mOnTertiary": "#ffffff",
+    "mError": "#ba1a1a",
+    "mOnError": "#ffffff",
+    "mSurface": "#fbf8ff",
+    "mOnSurface": "#1b1b21",
+    "mSurfaceVariant": "#efedf4",
+    "mOnSurfaceVariant": "#45464f",
+    "mOutline": "#c6c5d0",
+    "mShadow": "#000000",
+    "mHover": "#76546e",
+    "mOnHover": "#ffffff",
+    "terminal": {
+      "normal": {
+        "black": "#e3e1ec",
+        "red": "#ba1a1a",
+        "green": "#505b92",
+        "yellow": "#5a5d72",
+        "blue": "#76546e",
+        "magenta": "#686fa6",
+        "cyan": "#707187",
+        "white": "#1b1b21"
+      },
+      "bright": {
+        "black": "#767680",
+        "red": "#ba1a1a",
+        "green": "#505b92",
+        "yellow": "#5a5d72",
+        "blue": "#76546e",
+        "magenta": "#686fa6",
+        "cyan": "#707187",
+        "white": "#1b1b21"
+      },
+      "foreground": "#1b1b21",
+      "background": "#fbf8ff",
+      "cursor": "#1b1b21",
+      "cursorText": "#fbf8ff",
+      "selectionFg": "#45464f",
+      "selectionBg": "#e3e1ec"
+    }
+  }
+}

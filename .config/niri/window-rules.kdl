@@ -1,0 +1,124 @@
+// Window rules let you adjust behavior for individual windows.
+// Find more information on the wiki:
+// https://niri-wm.github.io/niri/Configuration:-Window-Rules
+
+// Work around WezTerm's initial configure bug
+// by setting an empty default-column-width.
+window-rule {
+    // This regular expression is intentionally made as specific as possible,
+    // since this is the default config, and we want no false positives.
+    // You can get away with just app-id="wezterm" if you want.
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+layer-rule {
+    match namespace="^noctalia-background-.*$"
+    background-effect {
+        blur false
+    }
+}
+// Open the Firefox picture-in-picture player as floating by default.
+window-rule {
+    // This app-id regular expression will work for both:
+    // - host Firefox (app-id is "firefox")
+    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Example: block out two password managers from screen capture.
+// (This example rule is commented out with a "/-" in front.)
+/-window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+    block-out-from "screen-capture"
+
+    // Use this instead if you want them visible on third-party screenshot tools.
+    // block-out-from "screencast"
+}
+
+/-window-rule {
+match app-id="obsidian"
+focus-ring {
+  on
+  }
+ opacity 0.97
+}
+
+window-rule {
+    match app-id="kitty-fastfetch"
+
+    open-floating true
+    default-column-width { fixed 960; }
+    default-window-height { fixed 570; }
+}
+
+window-rule {
+    match app-id="kitty-tuxedo"
+
+    open-floating true
+    default-column-width { fixed 1100; }
+    default-window-height { fixed 570; }
+}
+window-rule {
+  match app-id="kitty-btop"
+  
+  default-column-width { fixed 1100; }
+  // default-window-height { fixed 901; }
+
+}
+
+
+
+window-rule {
+match app-id="kitty"
+  border {
+    on
+    width 1
+     active-color "#f7768e"
+        inactive-color "#505050"
+      }
+    focus-ring {
+      off
+    }
+}
+// Example: enable rounded corners for all windows.
+// (This example rule is commented out with a "/-" in front.)
+window-rule {
+  exclude app-id="kitty"
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+// NOCTALIA not done
+window-rule {
+  match app-id="^Noctalia$"
+      draw-border-with-background false
+      opacity 0.9
+}
+layer-rule {
+    // Noctalia surfaces usually register under the namespace "noctalia"
+    match namespace="^noctalia$"
+
+    // Rules specifically for pop-ups opened by Noctalia
+    popups {
+        opacity 0.8
+        
+    }
+}
+
+window-rule {
+  match app-id="com.chess.chessfx.ChessApp"
+  focus-ring{
+    off
+  }
+  geometry-corner-radius 0
+  clip-to-geometry false
+}
+
+debug {
+  // Allows notification actions and window activation from Noctalia.
+  honor-xdg-activation-with-invalid-serial
+}
