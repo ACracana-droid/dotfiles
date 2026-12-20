@@ -274,8 +274,8 @@ spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets"
 
 
 spawn-at-startup "noctalia"
-// should stop really.
-spawn-sh-at-startup "~/bin/niriwallpaper.sh"
+// Primative wallpapers with swaybg.
+// spawn-sh-at-startup "~/.config/Scripts/niriwallpaper.sh"
 
 layer-rule {
     match namespace="^overview-bg$"
@@ -336,12 +336,15 @@ binds {
     Mod+B hotkey-overlay-title="Run a browser: vivaldi" { spawn "vivaldi"; }
      Mod+E hotkey-overlay-title="Run a file explorer: dolphin" { spawn "dolphin"; }   
     Super+Shift+L hotkey-overlay-title="Lock the Screen: noctalia lock service" { spawn-sh "noctalia msg session lock"; }
-    Mod+T hotkey-overlay-title="Run tuxedo: to do list" { spawn "gtk-launch" "tuxedo.desktop"; }
 
     Mod+A { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+Shift+C { spawn-sh "noctalia msg settings-toggle"; }
     Alt+Tab { spawn-sh "noctalia msg window-switcher"; }
+    Mod+G { spawn-sh "noctalia msg bar-toggle";}
+
+    Mod+Shift+S {spawn "noctalia" "msg" "panel-toggle" "wallpaper" ;}
+    Mod+Shift+T {spawn "noctalia" "msg" "theme-mode-toggle" ;}
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -612,10 +615,11 @@ binds {
     // The quit action will show a confirmation dialog to avoid accidental exits.
     Mod+Shift+E { quit; }
    // Ctrl+Alt+Delete { quit; }
-    Ctrl+Alt+Delete { spawn-sh "~/bin/launchlogout.sh"; }
+    Ctrl+Alt+Delete { spawn-sh "noctalia msg panel-toggle session" ; }
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
 }
+
 
 include "noctalia.kdl"

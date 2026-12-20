@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+# Check current color scheme setting
+CURRENT=$(gsettings get org.gnome.desktop.interface color-scheme)
+
+if [ "$CURRENT" = "'prefer-dark'" ]; then
+  gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
+  # Optional: set light GTK3 theme fallback
+  gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
+  noctalia msg theme-mode-set light
+  notify-send "Appearance" "Switched to Light Mode"
+else
+  gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+  # Optional: set dark GTK3 theme fallback
+  gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
+  noctalia msg theme-mode-set dark
+  notify-send "Appearance" "Switched to Dark Mode"
+fi
+
+noctalia msg panel-close wallpaper
+noctalia msg panel-open wallpaper

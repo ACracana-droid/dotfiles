@@ -3,19 +3,24 @@
 
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.config/oh-my-zsh"
+export EDITOR="nvim"
 
-export USER_BIN="$HOME/bin"
+export USER_BIN="$HOME/.local/bin"
 export QT_QPA_PLATFORMTHEME="qt6ct"
 export GTK_THEME=Adwaita-dark
 export XDG_MENU_PREFIX=arch-
 export MPD_HOST="$XDG_RUNTIME_DIR/mpd/socket" # I never started service so this is unused.
 export QT_SVG_RENDERER=RoundPreferFloor
+export XDG_DATA_DIRS="/var/lib/flatpak/exports/share:/home/luca/.local/share/flatpak/exports/share"
 
+alias ai="tgpt -i"
 # Dotfiles configuration. 
 alias dotfiles='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 
 export TODO_DIR="$HOME/Documents/todo/" # This is unused as I prefer google tasks.
 alias ff="fastfetch --config ~/.config/fastfetch/presets/config.jsonc"
+alias vpnd="protonvpn disconnect"
+alias vpnc="protonvpn connect"
 
 # Code 
 export JAVA_HOME="$HOME/.jdks/ms-21.0.11/"
@@ -27,6 +32,28 @@ export PATH=$PATH:$ANDROID_HOME/platform-tools
 export NDK_HOME=$ANDROID_HOME/ndk/25.2.9519653
 
 export TERMINAL="kitty"
+
+chess() {
+  local TEMP_DIR="$PWD"
+  cd "$HOME/IdeaProjects/ChessFX/"
+  # mvn javafx:run -Dstyle.color=always | sed -E 's/--/ -/g'
+  /bin/sh ./mvnw -Djansi.passthrough=true -Dstyle.color=always -Dmaven.repo.local=/home/luca/.m2/repository javafx:run
+  cd "$TEMP_DIR"
+}
+
+
+nea() {
+    nohup lowriter "$HOME/IdeaProjects/ChessFX/docs/coursework-writing/analysis_and_design.odt" >/dev/null 2>&1 &
+}
+
+
+flac2mp3() {
+  if [ -z "$1" ]; then
+    echo "Usage: flac2mp3 input.flac"
+    return 1
+  fi
+  ffmpeg -i "$1" -codec:a libmp3lame -q:a 4 "${1%.flac}.mp3"
+}
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
@@ -71,7 +98,7 @@ zstyle ':omz:update' mode reminder  # just remind me to update when it's time
 # You can also set it to another string to have that shown instead of the default red dots.
 # e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
 # Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-# COMPLETION_WAITING_DOTS="true"
+# COMPLETION_WAITING_DOTS="tru
 
 # Uncomment the following line if you want to disable marking untracked files
 # under VCS as dirty. This makes repository status check for large repositories

@@ -12,13 +12,10 @@ layout {
         urgent-color   "#ffb4ab"
     }
 
-    shadow {
-        color "#00000070"
-    }
 
     tab-indicator {
         active-color   "#b9c3ff"
-        inactive-color "#072aff"
+        inactive-color "#44475d"
         urgent-color   "#ffb4ab"
     }
 

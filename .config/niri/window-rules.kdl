@@ -12,12 +12,6 @@ window-rule {
     default-column-width {}
 }
 
-layer-rule {
-    match namespace="^noctalia-background-.*$"
-    background-effect {
-        blur false
-    }
-}
 // Open the Firefox picture-in-picture player as floating by default.
 window-rule {
     // This app-id regular expression will work for both:
@@ -39,14 +33,28 @@ window-rule {
     // block-out-from "screencast"
 }
 
-/-window-rule {
-match app-id="obsidian"
-focus-ring {
-  on
+window-rule {
+  match app-id="^md.obsidian.Obsidian$"
+  opacity 0.97
+  focus-ring {
+    off
   }
- opacity 0.97
-}
+  default-column-width {
 
+  }
+
+}
+window-rule {
+  match app-id="^codium$"
+  opacity 0.93
+  focus-ring {
+    off
+  }
+  default-column-width {
+
+  }
+
+}
 window-rule {
     match app-id="kitty-fastfetch"
 
@@ -68,6 +76,16 @@ window-rule {
   default-column-width { fixed 1100; }
   // default-window-height { fixed 901; }
 
+}
+// MAIN TRANSPARENCY!!!
+window-rule {
+    match is-active=false
+    match app-id="strawberry"
+    exclude title="Picture in picture" 
+    exclude app-id="mpv"
+
+
+    opacity 0.94
 }
 
 
@@ -98,6 +116,17 @@ window-rule {
       draw-border-with-background false
       opacity 0.9
 }
+
+window-rule {
+  match title="^Drunken$"
+  open-floating false
+}
+
+layer-rule {
+  match namespace="^noctalia-backdrop"
+  place-within-backdrop true
+}
+
 layer-rule {
     // Noctalia surfaces usually register under the namespace "noctalia"
     match namespace="^noctalia$"
